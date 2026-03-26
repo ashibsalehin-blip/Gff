@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6M Clothing | Premium Jerseys</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+  <div class="logo">6M Clothing</div>
+  <nav>
+    <button onclick="filter('all')">All</button>
+    <button onclick="filter('jersey')">Jersey</button>
+    <button onclick="filter('custom')">Custom</button>
+  </nav>
+  <div class="cart-btn" onclick="toggleCart()">🛒 <span id="count">0</span></div>
+</header>
+
+<section class="hero">
+  <h1>Wear the Game 🔥</h1>
+  <p>Premium Custom Jerseys in Bangladesh</p>
+</section>
+
+<div id="productList" class="grid"></div>
+
+<div id="cartBox">
+  <h2>Your Cart</h2>
+  <div id="cartItems"></div>
+  <h3>Total: ৳<span id="total">0</span></h3>
+  
+  <div class="checkout-form">
+    <input id="name" placeholder="Your Name">
+    <input id="phone" placeholder="Phone Number">
+    <input id="address" placeholder="Address">
+    <button onclick="payBkash()" style="background:#d81b60">bKash</button>
+    <button onclick="payNagad()" style="background:#f44336">Nagad</button>
+    <button onclick="placeOrder()" style="background:#22c55e">Confirm Order</button>
+  </div>
+  <br>
+  <button onclick="toggleCart()" style="background:#555">Close</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

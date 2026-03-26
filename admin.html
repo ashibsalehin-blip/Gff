@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6M Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body style="padding: 20px;">
+  <h2>6M Admin Dashboard</h2>
+  
+  <section class="card" style="margin-bottom: 20px;">
+    <h3>Add New Product</h3>
+    <input id="prodName" placeholder="Product Name">
+    <input id="prodPrice" placeholder="Price (e.g. 750)">
+    <input id="prodCategory" placeholder="jersey or custom">
+    <input id="prodImg" placeholder="Image URL (ImgBB link)">
+    <button onclick="addProduct()">Add Product</button>
+  </section>
+
+  <section>
+    <h3>Order History</h3>
+    <div id="orders" style="background:#020617; padding:10px; border-radius:10px;">
+      <p>Connect Google Sheets to see orders here.</p>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+  <script>
+    function addProduct(){
+      const name = document.getElementById("prodName").value;
+      const price = parseInt(document.getElementById("prodPrice").value);
+      const category = document.getElementById("prodCategory").value;
+      const img = document.getElementById("prodImg").value;
+      
+      let products = JSON.parse(localStorage.getItem("products")) || [];
+      products.push({id: Date.now(), name, price, category, img});
+      localStorage.setItem("products", JSON.stringify(products));
+      
+      alert("Success! Product added to your shop.");
+    }
+  </script>
+</body>
+</html>
